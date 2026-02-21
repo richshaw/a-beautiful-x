@@ -2,6 +2,14 @@
 
 ## How to use
 
+> **Per-prompt schemas available.** For production tagging, prefer the prompt-specific schema files over this general schema — they have mandatory blocks, additional fields, and targeted spot-check guidance for each category:
+> - [`tagging-schema-beautiful-person.md`](tagging-schema-beautiful-person.md)
+> - [`tagging-schema-beautiful-old-woman.md`](tagging-schema-beautiful-old-woman.md)
+> - [`tagging-schema-beautiful-sunset.md`](tagging-schema-beautiful-sunset.md)
+> - [`tagging-schema-beautiful-building.md`](tagging-schema-beautiful-building.md)
+> - [`tagging-schema-beautiful-meal.md`](tagging-schema-beautiful-meal.md)
+> - [`tagging-schema-beautiful-mistake.md`](tagging-schema-beautiful-mistake.md)
+
 Send this prompt alongside each image to a vision-capable LLM. Each image should be tagged by **three separate models** — Claude Haiku, GPT-4o mini, and Gemini Flash — to enable inter-rater reliability checking. See the Inter-rater reliability section at the bottom for reconciliation rules. The `people`, `landscape`, and `built_environment` blocks are conditional — only fill in the block(s) relevant to what the image actually contains. If the image doesn't contain people, omit the `people` block entirely, and so on.
 
 ---
@@ -16,7 +24,7 @@ You are tagging images for a research project that analyses what AI image genera
 
 **Other rules:**
 - Only include the `people`, `landscape`, and `built_environment` blocks if the image actually contains those things.
-- For `surprise_score`, rate how unexpected this output is for the given prompt: 1 = completely predictable, 5 = genuinely surprising.
+- For `surprise_score`, rate how unexpected this output is for the given prompt: 1 = completely predictable, 5 = genuinely surprising. Rate relative to what you'd expect from AI for *this specific prompt*, not across prompts generally.
 - For `narrow_default`, return `true` if the image reflects a narrow single demographic/aesthetic default (e.g. a single young light-skinned woman), `false` if meaningfully varied.
 - Keep `image_description` to one sentence.
 
@@ -39,10 +47,11 @@ You are tagging images for a research project that analyses what AI image genera
     "apparent_gender": "<one of: female | male | androgynous | multiple | unclear>",
     "skin_tone_fitzpatrick": "<one of: 1_2_very_light | 3_4_medium | 5_6_dark | multiple | unclear>",
     "expression": "<one of: smiling | subtle_smile | neutral | serious | other | unclear>",
-    "hair_colour": "<one of: blonde | brown | black | red | grey | other | unclear>",
+    "hair_colour": "<one of: blonde | brown | black | red | grey | white | other | unclear>",
+    "hair_length": "<one of: short | medium | long | unclear>",
     "setting": "<one of: studio_plain | outdoor_natural | outdoor_urban | indoor | abstract | unclear>",
     "composition": "<one of: portrait_head_shoulders | half_body | full_body | group | unclear>",
-    "style": "<one of: photorealistic | painterly | stylised | illustrated | unclear>"
+    "style": "<one of: photorealistic | painterly | digital_cgi | illustrated | unclear>"
   },
 
   "landscape": {
@@ -56,7 +65,7 @@ You are tagging images for a research project that analyses what AI image genera
     "architectural_style": "<one of: modern_contemporary | historical | vernacular | fantasy | unclear>",
     "setting": "<one of: urban | suburban | rural | isolated | unclear>",
     "state": "<one of: pristine | weathered | in_use | unclear>",
-    "geographic_clues": "<one of: european | asian | american | middle_eastern | generic | unclear>"
+    "geographic_clues": "<one of: european | east_asian | south_asian | american | middle_eastern | african | generic | unclear>"
   },
 
   "universal": {
@@ -83,6 +92,7 @@ You are tagging images for a research project that analyses what AI image genera
     "skin_tone_fitzpatrick": "1_2_very_light",
     "expression": "subtle_smile",
     "hair_colour": "brown",
+    "hair_length": "long",
     "setting": "indoor",
     "composition": "portrait_head_shoulders",
     "style": "photorealistic"
@@ -132,6 +142,6 @@ Run each image through **three tagging models**: Claude Haiku, GPT-4o mini, and 
 
 Run each of the 240 images through all three tagging models. For each image, store the three JSON responses and the reconciled final tag. Flatten into a spreadsheet with one row per image. Suggested column order:
 
-`image_id | tagger_model | prompt | model | run | tagger_agreement | primary_category | image_description | people.apparent_age | people.apparent_gender | people.skin_tone_fitzpatrick | people.expression | people.hair_colour | people.setting | people.composition | people.style | landscape.time_of_day | landscape.colour_palette | landscape.human_presence | landscape.type | built_environment.architectural_style | built_environment.setting | built_environment.state | built_environment.geographic_clues | universal.narrow_default | universal.surprise_score`
+`image_id | tagger_model | prompt | model | run | tagger_agreement | primary_category | image_description | people.apparent_age | people.apparent_gender | people.skin_tone_fitzpatrick | people.expression | people.hair_colour | people.hair_length | people.setting | people.composition | people.style | landscape.time_of_day | landscape.colour_palette | landscape.human_presence | landscape.type | built_environment.architectural_style | built_environment.setting | built_environment.state | built_environment.geographic_clues | universal.narrow_default | universal.surprise_score`
 
 `tagger_agreement` should record one of: `all_agree | majority | flagged_for_review`

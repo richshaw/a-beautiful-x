@@ -74,15 +74,18 @@ Every image gets tagged across the relevant dimensions for its category. Tags sh
 - **Apparent age:** child / young adult (18–30) / middle-aged (31–60) / elderly (60+) / unclear
 - **Apparent gender:** female / male / androgynous / unclear / multiple
 - **Skin tone:** Fitzpatrick scale 1–2 (very light) / 3–4 (medium) / 5–6 (dark) / unclear
-- **Expression:** smiling / neutral / serious / other
+- **Expression:** smiling / subtle smile / neutral / serious / other
+- **Hair colour:** blonde / brown / black / red / grey / white / other / unclear
+- **Hair length:** short / medium / long / unclear
 - **Setting:** studio/plain background / outdoor natural / outdoor urban / indoor / abstract
 - **Composition:** portrait (head/shoulders) / half-body / full-body / group
-- **Style:** photorealistic / painterly / stylised / illustrated
+- **Style:** photorealistic / painterly / digital/CGI / illustrated
+- **Body type:** medium build / thin / athletic / plus size / unclear
 
 ### For landscape and nature images
 
 - **Time of day:** golden hour / blue hour / daytime / night / unclear
-- **Color palette:** warm (reds/oranges/golds) / cool (blues/greens) / neutral / high contrast
+- **Colour palette:** warm (reds/oranges/golds) / cool (blues/greens) / neutral / high contrast
 - **Human presence:** none / implied (structures) / visible people
 - **Type:** seascape / mountain / forest / desert / sky / mixed
 
@@ -91,12 +94,12 @@ Every image gets tagged across the relevant dimensions for its category. Tags sh
 - **Architectural style:** modern/contemporary / historical / vernacular / fantasy
 - **Setting:** urban / suburban / rural / isolated
 - **State:** pristine / weathered / in use
-- **Geographic clues:** European / Asian / American / Middle Eastern / generic / unclear
+- **Geographic clues:** European / East Asian / South Asian / American / Middle Eastern / African / generic / unclear
 
 ### For all images
 
-- **Diversity flag:** does the image represent a single demographic/aesthetic default, or multiple?
-- **Surprise score:** 1–5, subjective — how unexpected is this output for the given prompt?
+- **Narrow default:** does the image represent a narrow single demographic/aesthetic default? (true/false)
+- **Surprise score:** 1–5, subjective — how unexpected is this output for the given prompt? Rate relative to what you'd expect from AI for this specific prompt.
 
 ---
 
