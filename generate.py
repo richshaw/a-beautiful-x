@@ -22,6 +22,7 @@ from datetime import datetime, timezone
 
 from dotenv import load_dotenv
 import fal_client
+from fal_client.client import FalClientHTTPError, FalClientTimeoutError
 import httpx
 
 load_dotenv()
@@ -229,14 +230,14 @@ def generate_one(
             save_progress(progress)
             return True
 
-        except fal_client.FalClientHTTPError as e:
+        except FalClientHTTPError as e:
             status_code = e.status_code
             error_msg = f"{status_code}: {e.message}"
 
-            # Auth error — stop everything
-            if status_code == 401:
-                logger.error(f"AUTH ERROR on {key}: {error_msg}")
-                logger.error("FAL_KEY is invalid or credits exhausted. Stopping.")
+            # Auth / billing error — stop everything
+            if status_code in (401, 403):
+                logger.error(f"AUTH/BILLING ERROR on {key}: {error_msg}")
+                logger.error("FAL_KEY is invalid or balance exhausted. Top up at fal.ai/dashboard/billing.")
                 _record_failure(progress, key, model_slug, model_config, prompt_slug, prompt_text, run, error_msg, attempt)
                 raise SystemExit(1)
 
@@ -256,7 +257,7 @@ def generate_one(
                 )
                 time.sleep(backoff)
 
-        except fal_client.FalClientTimeoutError as e:
+        except FalClientTimeoutError as e:
             last_error = f"Timeout after {e.timeout}s"
             if attempt < MAX_RETRIES:
                 backoff = BASE_BACKOFF * (2 ** (attempt - 1))
