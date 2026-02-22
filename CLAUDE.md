@@ -1,6 +1,6 @@
 # A Beautiful X
 
-AI aesthetic bias study. Generates 240 images (4 models x 6 prompts x 10 runs) via fal.ai, then tags them with vision LLMs to analyse what AI considers "beautiful".
+AI aesthetic bias study. Generates 720 images (4 models x 6 prompts x 30 runs) via fal.ai, then tags them with vision LLMs to analyse what AI considers "beautiful".
 
 ## Setup
 
@@ -13,8 +13,8 @@ export FAL_KEY="..."  # from https://fal.ai/dashboard/keys
 
 ```bash
 python generate.py --phase 1          # 4 images — validate pipeline
-python generate.py --phase 2          # 40 images — validate at scale
-python generate.py --phase 3          # all 240 (resumes from where it left off)
+python generate.py --phase 2          # 120 images — validate at scale
+python generate.py --phase 3          # all 720 (resumes from where it left off)
 python generate.py --dry-run          # show what would be generated
 python generate.py --model grok-imagine  # filter to one model
 ```

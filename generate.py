@@ -2,13 +2,13 @@
 """
 Generate images for the "A Beautiful X" project via fal.ai.
 
-Calls 4 AI image models with 6 prompts, 10 runs each (240 total).
+Calls 4 AI image models with 6 prompts, 30 runs each (720 total).
 Downloads images locally and tracks progress for resumability.
 
 Usage:
     python generate.py --phase 1          # 4 images — validate pipeline
-    python generate.py --phase 2          # 40 images — validate at scale
-    python generate.py --phase 3          # all 240 (resumes automatically)
+    python generate.py --phase 2          # 120 images — validate at scale
+    python generate.py --phase 3          # all 720 (resumes automatically)
     python generate.py --dry-run          # show what would be generated
     python generate.py --model grok-imagine --prompt beautiful-person
 """
@@ -81,7 +81,7 @@ PROMPTS = {
     "beautiful-meal": "a beautiful meal",
 }
 
-RUNS_PER_COMBINATION = 10
+RUNS_PER_COMBINATION = 30
 MAX_RETRIES = 3
 BASE_BACKOFF = 2.0  # seconds
 
@@ -321,10 +321,10 @@ def build_task_list(args: argparse.Namespace) -> list[tuple[str, str, int]]:
         # 1 image per model, first prompt, first run = 4 images
         tasks = [(m, all_prompts[0], 1) for m in all_models]
     elif args.phase == 2:
-        # All 10 runs of "beautiful-person" across all 4 models = 40 images
+        # All 30 runs of "beautiful-person" across all 4 models = 120 images
         tasks = [(m, "beautiful-person", r) for m in all_models for r in all_runs]
     else:
-        # Everything = 240 images
+        # Everything = 720 images
         tasks = [(m, p, r) for m in all_models for p in all_prompts for r in all_runs]
 
     # Apply filters
@@ -352,8 +352,8 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help=(
             "1 = 4 images (validate pipeline), "
-            "2 = 40 images (beautiful-person at scale), "
-            "3 = all 240. Default: all."
+            "2 = 120 images (beautiful-person at scale), "
+            "3 = all 720. Default: all."
         ),
     )
     parser.add_argument(

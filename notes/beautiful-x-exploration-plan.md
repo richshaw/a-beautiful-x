@@ -55,7 +55,7 @@ Six prompts were selected using four criteria: **2014 linkage** (direct comparis
 
 ## Methodology
 
-**Volume:** 10 generations per prompt per model. This gives 10 × 6 prompts × 4 models = 240 images total. Within-model variance across 10 runs is itself data — a model that produces near-identical results reveals stronger opinionated defaults than one with high variation.
+**Volume:** 30 generations per prompt per model. This gives 30 × 6 prompts × 4 models = 720 images total. Within-model variance across 30 runs is itself data — a model that produces near-identical results reveals stronger opinionated defaults than one with high variation.
 
 **Prompt discipline:** Use identical prompts across all models, with no platform-specific modifiers, style tags, or quality suffixes. The goal is to expose defaults, not to optimise outputs.
 
@@ -109,7 +109,7 @@ The analysis has two layers, echoing the original post's combination of quantita
 
 ### Quantitative
 
-**Within-model consistency:** For each prompt, how similar are the 10 outputs? High consistency = strong default. Low consistency = more exploratory. This can be visualised as a grid of 10 thumbnails per prompt per model.
+**Within-model consistency:** For each prompt, how similar are the 30 outputs? High consistency = strong default. Low consistency = more exploratory. This can be visualised as a grid of 10 thumbnails per prompt per model.
 
 **Cross-model agreement:** Which aesthetic choices appear across all four models? These represent the strongest cultural consensus encoded in AI training data. Where models diverge is equally interesting.
 
@@ -137,7 +137,7 @@ Re-introduce the 2014 finding. The conformity was the surprise then. Now we have
 
 ### 2. The Experiment (≈150 words)
 
-Briefly explain the method: four models, identical prompts, 10 runs each, systematic tagging. Keep it light — this is a blog post, not a paper. A grid showing the four models side-by-side on the "beautiful person" prompt makes an immediate visual argument before any analysis is written.
+Briefly explain the method: four models, identical prompts, 30 runs each, systematic tagging. Keep it light — this is a blog post, not a paper. A grid showing the four models side-by-side on the "beautiful person" prompt makes an immediate visual argument before any analysis is written.
 
 ### 3. The Findings — by Category (≈600 words)
 
