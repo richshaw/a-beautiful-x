@@ -2,6 +2,12 @@
 images/
 progress.json
 generate.log
+tags_raw.jsonl
+tags_progress.json
+tags_final.csv
+tags_review.csv
+tags_agreement.json
+tag.log
 .env
 __pycache__/
 *.pyc

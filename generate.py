@@ -20,8 +20,11 @@ import os
 import time
 from datetime import datetime, timezone
 
+from dotenv import load_dotenv
 import fal_client
 import httpx
+
+load_dotenv()
 
 # ---------------------------------------------------------------------------
 # Configuration
@@ -203,10 +206,10 @@ def generate_one(
                 seed = result["images"][0].get("seed")
 
             img = result["images"][0]
+            w, h = img.get("width"), img.get("height")
+            size_str = f"{w}x{h}" if w and h else "unknown"
             logger.info(
-                f"Completed {key} "
-                f"(seed={seed}, {img.get('width')}x{img.get('height')}, "
-                f"{elapsed:.1f}s)"
+                f"Completed {key} (seed={seed or 'n/a'}, {size_str}, {elapsed:.1f}s)"
             )
 
             progress["tasks"][key] = {
