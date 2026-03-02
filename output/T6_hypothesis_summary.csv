@@ -1,0 +1,15 @@
+Hypothesis,Test,Statistic,p-value,Effect size,Result
+H1 (Female),Two-proportion z,6.89,0.0000,+31.7%,Amplified
+H1 (Young (teen–30s)),Two-proportion z,0.06,0.9521,+0.2%,Amplified
+H1 (Brunette),Two-proportion z,3.01,0.0026,+13.6%,Amplified
+H1 (Smiling / Happy),Two-proportion z,4.63,0.0000,+22.6%,Amplified
+H2,χ² / Cramér's V,See table,Multiple,V range: 0.196–0.959,Models differ on multiple attributes
+H3,Binomial (one-sided),See table,Mixed,Range: 56.7%–81.7%,Narrow default above chance for all prompts
+H7,Kendall's W + Friedman,"W=0.575, Friedman χ²=12.67",0.0054,W=0.575,Consistent ranking
+H4,χ²,80.16,0.0000,Cramér's V=0.817,Models differ in age softening
+H5,Binomial + χ²,"Binom p=0.0000, χ²=109.85",0.0000 / 0.0000,"European=71.7%, V=0.552",European overrepresented
+H6,Kruskal-Wallis + pairwise MW,H=325.86,0.000000,Mistake entropy=1.703,Mistake most variable
+H8,Fleiss' kappa,See table,N/A,Range: -0.008–1.000,Field-dependent reliability confirmed
+H9,Binomial (one-sided),19/120,0.1517,15.8% non-smiling,Some non-smiling present
+H10,Kruskal-Wallis,H=9.83,0.0200,Entropy range: 0.10–1.26,Models differ in output variety
+H11,Rule of Three,8 absences found,N/A,CI upper ≤ 2.5%,Systematic blind spots confirmed
