@@ -12,3 +12,6 @@ tag.log
 __pycache__/
 *.pyc
 .DS_Store
+blog_export/
+export_blog_package.py
+.ipynb_checkpoints/
